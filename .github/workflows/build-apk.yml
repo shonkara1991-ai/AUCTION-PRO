@@ -1,3 +1,4 @@
+
 name: Build Football Studio Tracker APK
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,7 +22,7 @@ jobs:
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -type f -name '*.zip' | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "No project ZIP found in repository root"
+            echo "No project ZIP found"
             exit 1
           fi
           mkdir -p project
@@ -35,7 +37,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK packages
         run: |
